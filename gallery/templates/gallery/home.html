@@ -1,0 +1,551 @@
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FREEWOMAN MILLINERY</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            background: #fbf5ef;
+            color: #49352f;
+        }
+
+        header {
+    text-align: center;
+    padding: 30px 20px 10px;
+}
+
+        header h1 {
+            font-size: 38px;
+            letter-spacing: 3px;
+            margin: 0 0 12px;
+        }
+
+        header p {
+    font-size: 17px;
+    color: #806b60;
+    font-style: italic;
+    margin: 8px 0;
+}
+
+        .divider {
+    width: 65px;
+    height: 2px;
+    background: #b99a77;
+    margin: 10px auto;
+}
+        main h2 {
+    text-align: center;
+    font-size: 27px;
+    margin: 12px 0 25px;
+}
+
+        /* Carousel container */
+        .carousel {
+            max-width: 850px;
+            margin: 0 auto 50px;
+            padding: 30px 20px;
+            background: #fffaf5;
+            border: 1px solid #ead9c9;
+            border-radius: 22px;
+            box-shadow: 0 5px 20px rgba(73, 53, 47, 0.08);
+        }
+
+        /* Individual products */
+        .product-slide {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .product-slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Product images */
+        .product-slide img {
+            width: 100%;
+            max-width: 350px;
+            height: 420px;
+            object-fit: contain;
+            padding: 10px;
+            background: white;
+            border: 2px solid #c5a27e;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(73, 53, 47, 0.12);
+        }
+
+        .product-slide h3 {
+            font-size: 25px;
+            margin: 22px 0 10px;
+        }
+
+        .product-slide p {
+            color: #806b60;
+            font-size: 16px;
+        }
+
+        /* Navigation arrows */
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            margin-top: 25px;
+        }
+
+        .carousel-controls button {
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            background: #49352f;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .carousel-controls button:hover {
+            background: #b99a77;
+        }
+
+        /* Indicator dots */
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .carousel-dots button {
+            width: 11px;
+            height: 11px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: #d8c6b6;
+            cursor: pointer;
+        }
+
+        .carousel-dots button.active {
+            background: #49352f;
+            transform: scale(1.2);
+        }
+
+        .slide-count {
+            text-align: center;
+            margin-top: 15px;
+            color: #806b60;
+            font-size: 13px;
+        }
+
+        /* Mobile styling */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 27px;
+                letter-spacing: 2px;
+            }
+
+            main h2 {
+                font-size: 23px;
+            }
+
+            .carousel {
+                margin: 0 15px 35px;
+                padding: 20px 12px;
+            }
+
+            .product-slide img {
+                height: 300px;
+                max-width: 280px;
+            }
+
+            .product-slide h3 {
+                font-size: 21px;
+            }
+        }
+
+        .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background-color: #25D366;
+    color: white;
+    padding: 13px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 18px;
+    transition: 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    transform: translateY(-3px);
+}
+
+.whatsapp-icon {
+    font-size: 19px;
+}
+
+.whatsapp-btn:hover {
+    background-color: #128C7E;
+    transform: scale(1.05);
+}
+
+.product-price {
+    color: #A67C35 !important;
+    font-size: 30px !important;
+    font-weight: 900 !important;
+    margin: 15px auto !important;
+    letter-spacing: 1px;
+    text-align: center !important;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.availability {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 8px 0 15px;
+    text-align: center;
+}
+
+.available {
+    color: #218838;
+}
+
+.sold-out {
+    color: #dc3545;
+}
+
+footer {
+    background-color: #4a2638;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer h3 {
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+footer a {
+    color: #f5d6a0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.main-nav {
+    text-align: center;
+    padding: 15px;
+    background-color: #4a2638;
+}
+
+.main-nav a {
+    color: #f5d6a0;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+.main-nav a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+
+/* Responsive Product Gallery */
+
+@media screen and (max-width: 600px) {
+
+    .product-gallery {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 12px;
+    }
+
+    .product-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .product-card img {
+        max-width: 100%;
+        height: 220px;
+        object-fit: contain;
+    }
+}
+
+
+/* Mobile Carousel Improvements */
+
+@media screen and (max-width: 600px) {
+
+    .carousel {
+        margin: 0 10px 30px;
+        padding: 15px 10px;
+        position: relative;
+    }
+
+    .product-slide img {
+        max-width: 100%;
+        height: 300px;
+        box-sizing: border-box;
+    }
+
+    .carousel-controls {
+        justify-content: space-between;
+        gap: 15px;
+        margin-top: 15px;
+        padding: 0 10px;
+    }
+
+    .carousel-controls button {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+        font-size: 24px;
+    }
+
+}
+
+.product-slide p {
+    color: #806b60;
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 450px;
+    min-height: 48px;
+    margin: 12px auto;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>FREEWOMAN MILLINERY</h1>
+        <nav class="main-nav">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'about' %}">About Us</a>
+</nav>
+        <p>
+    <a href="{% url 'about' %}">About Us</a>
+        </p>
+        <p>Discover elegance in every fascinator.</p>
+        <div class="divider"></div>
+    </header>
+
+    <main>
+
+        <h2>Our Fascinator Collection</h2>
+
+        <div class="carousel">
+
+            {% for fascinator in fascinators %}
+
+                <div class="product-slide">
+
+                    {% if fascinator.image %}
+                        <img src="{{ fascinator.image.url }}"
+                             alt="{{ fascinator.name }}">
+                    {% endif %}
+
+                    <h3>{{ fascinator.name }}</h3>
+
+                    {% if fascinator.price %}
+    <p class="product-price">₦{{ fascinator.price|floatformat:2|intcomma }}</p>
+{% endif %}
+
+{% if fascinator.is_available %}
+    <p class="availability available">Available</p>
+{% else %}
+    <p class="availability sold-out">Sold Out</p>
+{% endif %}
+
+                  
+
+<a href="https://wa.me/2347038823384?text=Hello%2C%20I%20am%20interested%20in%20{{ fascinator.name|urlencode }}%2C%20priced%20at%20NGN%20{{ fascinator.price|floatformat:2|urlencode }}.%20Please%20provide%20more%20details."
+   class="whatsapp-btn"
+   target="_blank"
+   rel="noopener noreferrer">
+    <span class="whatsapp-icon">💬</span>
+    Enquire on WhatsApp
+</a>
+
+
+                    <p>{{ fascinator.description }}</p>
+
+                </div>
+
+            {% empty %}
+
+                <p style="text-align:center;">
+                    No fascinators available at the moment.
+                </p>
+
+            {% endfor %}
+
+            {% if fascinators %}
+
+                <div class="carousel-controls">
+
+                    <button id="prevBtn"
+                            aria-label="Previous fascinator">
+                        &#10094;
+                    </button>
+
+                    <button id="nextBtn"
+                            aria-label="Next fascinator">
+                        &#10095;
+                    </button>
+
+                </div>
+
+                <div class="carousel-dots" id="carouselDots"></div>
+
+                <div class="slide-count" id="slideCount"></div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+    <script>
+const slides = document.querySelectorAll(".product-slide");
+const dotsContainer = document.getElementById("carouselDots");
+const slideCount = document.getElementById("slideCount");
+const carousel = document.querySelector(".carousel");
+
+let currentSlide = 0;
+let carouselTimer;
+
+function showSlide(index) {
+
+    slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === index);
+    });
+
+    const dots = dotsContainer.querySelectorAll("button");
+
+    dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+    });
+
+    slideCount.textContent =
+        `Fascinator ${index + 1} of ${slides.length}`;
+}
+
+if (slides.length > 0) {
+
+    slides.forEach((slide, index) => {
+
+        const dot = document.createElement("button");
+
+        dot.setAttribute("aria-label", `View fascinator ${index + 1}`);
+
+        dot.addEventListener("click", () => {
+            currentSlide = index;
+            showSlide(currentSlide);
+        });
+
+        dotsContainer.appendChild(dot);
+
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+        currentSlide =
+            (currentSlide - 1 + slides.length) % slides.length;
+
+        showSlide(currentSlide);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+        currentSlide = (currentSlide + 1) % slides.length;
+
+        showSlide(currentSlide);
+    });
+
+    // Start automatic carousel
+    function startCarousel() {
+
+        clearInterval(carouselTimer);
+
+        carouselTimer = setInterval(() => {
+
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            showSlide(currentSlide);
+
+        }, 4000);
+    }
+
+    // Pause automatic carousel
+    function pauseCarousel() {
+        clearInterval(carouselTimer);
+    }
+
+    // Pause when mouse enters
+    carousel.addEventListener("mouseenter", pauseCarousel);
+
+    // Resume when mouse leaves
+    carousel.addEventListener("mouseleave", startCarousel);
+
+    showSlide(currentSlide);
+
+    startCarousel();
+}
+
+    </script>
+
+<footer>
+    <h3>FREEWOMAN MILLINERY</h3>
+    <p>Elegance in Every Detail.</p>
+    <p>
+        © 2026 FREEWOMAN MILLINERY. All Rights Reserved.
+    </p>
+    <p>
+        Contact us on
+        <a href="https://wa.me/YOURNUMBER" target="_blank">
+            WhatsApp
+        </a>
+    </p>
+</footer>
+</body>
+</html>
